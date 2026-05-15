@@ -1,0 +1,86 @@
+{{ 'section-footer.css' | asset_url | stylesheet_tag }}
+
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <!-- Brand Column -->
+      <div class="footer-col">
+        <h3 class="logo">{{ shop.name | default: 'ULTI ONE' }}</h3>
+        <p>{{ section.settings.tagline | default: 'Premium compressed sofas with innovative design.' }}</p>
+      </div>
+
+      <!-- Links Column -->
+      <div class="footer-col">
+        <h4>{{ section.settings.links_title | default: 'Quick Links' }}</h4>
+        {% for link in linklists[section.settings.footer_menu].links %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% else %}
+          <a href="/collections/all">Shop All</a>
+          <a href="/pages/about">About Us</a>
+          <a href="/pages/shipping">Shipping</a>
+          <a href="/pages/returns">Returns</a>
+        {% endfor %}
+      </div>
+
+      <!-- Contact Column -->
+      <div class="footer-col">
+        <h4>{{ section.settings.contact_title | default: 'Contact' }}</h4>
+        {% if section.settings.email != blank %}
+          <p>{{ section.settings.email }}</p>
+        {% else %}
+          <p>contact@ulti-one.com</p>
+        {% endif %}
+        {% if section.settings.phone != blank %}
+          <p>{{ section.settings.phone }}</p>
+        {% else %}
+          <p>+1 (555) 123-4567</p>
+        {% endif %}
+        {% if section.settings.address != blank %}
+          <p>{{ section.settings.address }}</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>&copy; {{ 'now' | date: "%Y" }} {{ shop.name | default: 'ULTI ONE' }}. All rights reserved.</p>
+      <div class="footer-social">
+        {% if section.settings.social_facebook != blank %}
+          <a href="{{ section.settings.social_facebook }}" aria-label="Facebook">Facebook</a>
+        {% endif %}
+        {% if section.settings.social_instagram != blank %}
+          <a href="{{ section.settings.social_instagram }}" aria-label="Instagram">Instagram</a>
+        {% endif %}
+        {% if section.settings.social_twitter != blank %}
+          <a href="{{ section.settings.social_twitter }}" aria-label="Twitter">Twitter</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "section",
+  "class": "footer-section",
+  "settings": [
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Premium compressed sofas with innovative design." },
+    { "type": "text", "id": "links_title", "label": "Links Title", "default": "Quick Links" },
+    { "type": "link_list", "id": "footer_menu", "label": "Footer Menu", "default": "footer" },
+    { "type": "text", "id": "contact_title", "label": "Contact Title", "default": "Contact" },
+    { "type": "text", "id": "email", "label": "Email", "default": "contact@ulti-one.com" },
+    { "type": "text", "id": "phone", "label": "Phone", "default": "+1 (555) 123-4567" },
+    { "type": "text", "id": "address", "label": "Address", "default": "123 Comfort Street, City, State 12345" },
+    { "type": "url", "id": "social_facebook", "label": "Facebook URL" },
+    { "type": "url", "id": "social_instagram", "label": "Instagram URL" },
+    { "type": "url", "id": "social_twitter", "label": "Twitter URL" }
+  ],
+  "presets": [
+    {
+      "name": "Footer"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,349 @@
+{{ 'section-header.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%} Header section with navigation {%- endcomment -%}
+<header class="header" id="header" data-section-id="{{ section.id }}">
+  <div class="header-inner">
+    {%- comment -%} Logo {%- endcomment -%}
+    <a href="/" class="header-logo">
+      {%- if section.settings.logo != blank -%}
+        <img
+          src="{{ section.settings.logo | image_url: width: 200 }}"
+          alt="{{ section.settings.logo_alt | default: shop.name }}"
+          class="header-logo-image"
+          width="{{ section.settings.logo_width | default: 150 }}"
+        >
+      {%- else -%}
+        <span class="header-logo-text">{{ shop.name | default: 'ULTI ONE' }}</span>
+      {%- endif -%}
+    </a>
+
+    {%- comment -%} Desktop Navigation {%- endcomment -%}
+    <nav class="header-nav" aria-label="Main navigation">
+      {%- for link in linklists[section.settings.menu].links -%}
+        <a
+          href="{{ link.url }}"
+          class="nav-link {% if link.active %}active{% endif %}"
+          {% if link.title == 'Cart' or link.title == 'cart' %}
+            data-cart-link="true"
+          {% endif %}
+        >
+          {{ link.title }}
+          {%- if link.title == 'Cart' or link.title == 'cart' -%}
+            <span class="cart-count" style="display: none;">0</span>
+          {%- endif -%}
+        </a>
+      {%- else -%}
+        <a href="#philosophy" class="nav-link">{{ section.settings.nav_philosophy | default: 'Philosophy' }}</a>
+        <a href="#products" class="nav-link">{{ section.settings.nav_collection | default: 'Collection' }}</a>
+        <a href="#technology" class="nav-link">{{ section.settings.nav_technology | default: 'Technology' }}</a>
+        <a href="#scenarios" class="nav-link">{{ section.settings.nav_scenarios | default: 'Scenarios' }}</a>
+        <a href="#contact" class="nav-link">{{ section.settings.nav_contact | default: 'Contact' }}</a>
+      {%- endfor -%}
+    </nav>
+
+    {%- comment -%} Right side icons {%- endcomment -%}
+    <div class="header-actions">
+      {%- if section.settings.show_search -%}
+        <button class="header-icon-btn" aria-label="Search" onclick="openSearch()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+        </button>
+      {%- endif -%}
+
+      {%- if section.settings.show_cart -%}
+        <a href="/cart" class="header-icon-btn cart-link" aria-label="Shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 6h15l-1.5 9h-12z"/>
+            <circle cx="9" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
+            <path d="M6 6L5 3H2"/>
+          </svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Mobile Menu Toggle {%- endcomment -%}
+    <button class="mobile-menu-toggle" aria-label="Toggle menu" onclick="toggleMobileMenu()">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+  </div>
+
+  {%- comment -%} Mobile Menu {%- endcomment -%}
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    {%- for link in linklists[section.settings.mobile_menu].links -%}
+      <a href="{{ link.url }}" class="mobile-nav-link" onclick="closeMobileMenu()">
+        {{ link.title }}
+      </a>
+    {%- else -%}
+      <a href="#philosophy" class="mobile-nav-link" onclick="closeMobileMenu()">{{ section.settings.nav_philosophy | default: 'Philosophy' }}</a>
+      <a href="#products" class="mobile-nav-link" onclick="closeMobileMenu()">{{ section.settings.nav_collection | default: 'Collection' }}</a>
+      <a href="#technology" class="mobile-nav-link" onclick="closeMobileMenu()">{{ section.settings.nav_technology | default: 'Technology' }}</a>
+      <a href="#scenarios" class="mobile-nav-link" onclick="closeMobileMenu()">{{ section.settings.nav_scenarios | default: 'Scenarios' }}</a>
+      <a href="#contact" class="mobile-nav-link" onclick="closeMobileMenu()">{{ section.settings.nav_contact | default: 'Contact' }}</a>
+    {%- endfor -%}
+  </div>
+</header>
+
+<style>
+  .header-actions {
+    display: none;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .header-actions {
+      display: flex;
+    }
+  }
+
+  .header-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(255,255,255,0.8);
+    transition: color 0.3s ease;
+  }
+
+  .header.scrolled .header-icon-btn {
+    color: var(--color-midnight);
+  }
+
+  .header-icon-btn:hover {
+    color: #ffffff;
+  }
+
+  .header.scrolled .header-icon-btn:hover {
+    color: var(--color-arctic);
+  }
+
+  .cart-link {
+    position: relative;
+  }
+
+  .cart-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    background-color: var(--color-arctic);
+    color: white;
+    font-size: 0.625rem;
+    font-weight: 600;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-logo-image {
+    height: auto;
+  }
+
+  .header-logo-text {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+  }
+
+  .mobile-nav-link {
+    display: block;
+    padding: 1rem 0;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: color 0.3s ease;
+  }
+
+  .mobile-nav-link:hover {
+    color: #ffffff;
+  }
+</style>
+
+<script>
+  // Header scroll effect
+  let lastScrollY = 0;
+
+  function handleScroll() {
+    const header = document.getElementById('header');
+    if (!header) return;
+
+    const currentScrollY = window.scrollY;
+
+    if (currentScrollY > 100) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+
+    lastScrollY = currentScrollY;
+  }
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll(); // Initial check
+
+  // Mobile menu toggle
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const toggle = document.querySelector('.mobile-menu-toggle');
+
+    if (menu && toggle) {
+      menu.classList.toggle('active');
+      menu.setAttribute('aria-hidden', !menu.classList.contains('active'));
+      toggle.classList.toggle('active');
+    }
+  }
+
+  function closeMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const toggle = document.querySelector('.mobile-menu-toggle');
+
+    if (menu) {
+      menu.classList.remove('active');
+      menu.setAttribute('aria-hidden', 'true');
+    }
+    if (toggle) {
+      toggle.classList.remove('active');
+    }
+  }
+
+  // Search modal
+  function openSearch() {
+    // Placeholder for search functionality
+    alert('{{ "general.search_placeholder" | t | default: "Search functionality" }}');
+  }
+
+  // Update cart count
+  function updateCartCount() {
+    fetch('/cart.js')
+      .then(response => response.json())
+      .then(cart => {
+        const cartCountEl = document.getElementById('cart-count');
+        if (cartCountEl && cart.items.length > 0) {
+          cartCountEl.textContent = cart.items.length;
+          cartCountEl.style.display = 'flex';
+        }
+      })
+      .catch(error => console.error('Error fetching cart:', error));
+  }
+
+  // Initialize cart count
+  document.addEventListener('DOMContentLoaded', updateCartCount);
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "section",
+  "class": "header-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image",
+      "info": "Upload your logo. Leave blank to use text."
+    },
+    {
+      "type": "text",
+      "id": "logo_alt",
+      "label": "Logo Alt Text",
+      "default": "ULTI ONE"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo Width (px)",
+      "min": 80,
+      "max": 300,
+      "step": 10,
+      "default": 150
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Desktop Navigation Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "mobile_menu",
+      "label": "Mobile Navigation Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show Search Icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show Cart Icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Custom Navigation Labels"
+    },
+    {
+      "type": "text",
+      "id": "nav_philosophy",
+      "label": "Philosophy Link Text",
+      "default": "Philosophy"
+    },
+    {
+      "type": "text",
+      "id": "nav_collection",
+      "label": "Collection Link Text",
+      "default": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "nav_technology",
+      "label": "Technology Link Text",
+      "default": "Technology"
+    },
+    {
+      "type": "text",
+      "id": "nav_scenarios",
+      "label": "Scenarios Link Text",
+      "default": "Scenarios"
+    },
+    {
+      "type": "text",
+      "id": "nav_contact",
+      "label": "Contact Link Text",
+      "default": "Contact"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header",
+      "settings": {
+        "show_search": true,
+        "show_cart": true,
+        "nav_philosophy": "Philosophy",
+        "nav_collection": "Collection",
+        "nav_technology": "Technology",
+        "nav_scenarios": "Scenarios",
+        "nav_contact": "Contact"
+      }
+    }
+  ]
+}
+{% endschema %}

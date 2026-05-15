@@ -1,0 +1,121 @@
+{{ 'section-details.css' | asset_url | stylesheet_tag }}
+
+<section class="details-section" id="details">
+  <div class="details-container">
+    <!-- Section Header -->
+    <div class="section-header fade-in">
+      <p class="label">{{ section.settings.label | default: 'Built to Last' }}</p>
+      <h2>{{ section.settings.heading | default: 'Craftsmanship' }}</h2>
+      <div class="divider"></div>
+    </div>
+
+    <!-- Materials Grid -->
+    <div class="materials-grid fade-in">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'material' %}
+            <div class="material-card" {{ block.shopify_attributes }}>
+              <div class="material-icon">
+                {{ block.settings.icon_svg }}
+              </div>
+              <h3>{{ block.settings.title }}</h3>
+              <p>{{ block.settings.description }}</p>
+            </div>
+        {% endcase %}
+      {% else %}
+        <!-- Default materials -->
+        <div class="material-card">
+          <div class="material-icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 12 L44 12 M4 18 L44 18 M4 24 L44 24 M4 30 L44 30 M4 36 L44 36"/>
+            </svg>
+          </div>
+          <h3>Wide-Wale Corduroy</h3>
+          <p>Premium corduroy fabric that's soft to touch, breathable, and built to last.</p>
+        </div>
+        <div class="material-card">
+          <div class="material-icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="24" cy="24" r="16"/>
+              <circle cx="24" cy="24" r="8"/>
+              <circle cx="24" cy="24" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3>High-Resilience Foam</h3>
+          <p>45D high-density foam that bounces back. No sinking, no flattening.</p>
+        </div>
+        <div class="material-card">
+          <div class="material-icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="8" y="16" width="32" height="20"/>
+              <line x1="8" y1="26" x2="40" y2="26"/>
+            </svg>
+          </div>
+          <h3>Solid Wood Frame</h3>
+          <p>FSC-certified hardwood that keeps its shape for 20+ years.</p>
+        </div>
+        <div class="material-card">
+          <div class="material-icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 36 L36 12 M12 12 L36 36 M24 12 L24 36 M12 24 L36 24"/>
+            </svg>
+          </div>
+          <h3>Precision Stitching</h3>
+          <p>Craftsman-level sewing where every stitch counts.</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Care Instructions -->
+    <div class="care-section fade-in">
+      <h3 class="care-title">{{ section.settings.care_title | default: 'Care Instructions' }}</h3>
+      <div class="care-grid">
+        <div class="care-card">
+          <h4>{{ section.settings.care_1_title | default: 'Cleaning' }}</h4>
+          <p>{{ section.settings.care_1_text | default: 'Removable covers—dry clean or gentle machine wash' }}</p>
+        </div>
+        <div class="care-card">
+          <h4>{{ section.settings.care_2_title | default: 'Watch Out' }}</h4>
+          <p>{{ section.settings.care_2_text | default: 'Keep away from direct sunlight to prevent fading' }}</p>
+        </div>
+        <div class="care-card">
+          <h4>{{ section.settings.care_3_title | default: 'Maintenance' }}</h4>
+          <p>{{ section.settings.care_3_text | default: 'Rotate cushions regularly for even wear' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Details",
+  "tag": "section",
+  "class": "details-section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Built to Last" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Craftsmanship" },
+    { "type": "text", "id": "care_title", "label": "Care Title", "default": "Care Instructions" },
+    { "type": "text", "id": "care_1_title", "label": "Care 1 Title", "default": "Cleaning" },
+    { "type": "text", "id": "care_1_text", "label": "Care 1 Text", "default": "Removable covers—dry clean or gentle machine wash" },
+    { "type": "text", "id": "care_2_title", "label": "Care 2 Title", "default": "Watch Out" },
+    { "type": "text", "id": "care_2_text", "label": "Care 2 Text", "default": "Keep away from direct sunlight to prevent fading" },
+    { "type": "text", "id": "care_3_title", "label": "Care 3 Title", "default": "Maintenance" },
+    { "type": "text", "id": "care_3_text", "label": "Care 3 Text", "default": "Rotate cushions regularly for even wear" }
+  ],
+  "blocks": [
+    {
+      "type": "material",
+      "name": "Material",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Material Name" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Material description." },
+        { "type": "html", "id": "icon_svg", "label": "Icon SVG", "default": "" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Details" }
+  ]
+}
+{% endschema %}

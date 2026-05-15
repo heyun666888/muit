@@ -1,0 +1,106 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "sections": {
+        "header": {
+          "type": "header",
+          "settings": {}
+        },
+        "hero": {
+          "type": "hero",
+          "settings": {
+            "title": "ULTI ONE",
+            "subtitle": "Premium Compressed Sofas",
+            "tagline": "Pure comfort, inspired by Arctic serenity"
+          }
+        },
+        "philosophy": {
+          "type": "section-philosophy",
+          "settings": {
+            "label": "Our Philosophy",
+            "heading": "less is more",
+            "stat_1_number": "15+",
+            "stat_1_label": "Years",
+            "stat_2_number": "50K+",
+            "stat_2_label": "Happy Homes",
+            "stat_3_number": "∞",
+            "stat_3_label": "Comfort"
+          }
+        },
+        "technology": {
+          "type": "section-technology",
+          "settings": {
+            "label": "The Innovation",
+            "heading": "Compression Tech"
+          },
+          "blocks": [
+            {
+              "type": "spec",
+              "settings": {
+                "number": "01",
+                "value": "90%",
+                "label": "Volume Reduction"
+              }
+            },
+            {
+              "type": "spec",
+              "settings": {
+                "number": "02",
+                "value": "5min",
+                "label": "Setup Time"
+              }
+            },
+            {
+              "type": "spec",
+              "settings": {
+                "number": "03",
+                "value": "20yr",
+                "label": "Warranty"
+              }
+            },
+            {
+              "type": "spec",
+              "settings": {
+                "number": "04",
+                "value": "100%",
+                "label": "Recyclable"
+              }
+            }
+          ]
+        },
+        "scenarios": {
+          "type": "section-scenarios",
+          "settings": {
+            "label": "Find Your Spot",
+            "heading": "Where It Goes"
+          }
+        },
+        "products": {
+          "type": "section-products",
+          "settings": {
+            "label": "Shop the Collection",
+            "heading": "Our Sofas"
+          }
+        },
+        "details": {
+          "type": "section-details",
+          "settings": {
+            "label": "Built to Last",
+            "heading": "Craftsmanship"
+          }
+        },
+        "footer": {
+          "type": "footer",
+          "settings": {
+            "tagline": "Premium compressed sofas with innovative design.",
+            "email": "contact@ulti-one.com",
+            "phone": "+1 (555) 123-4567"
+          }
+        }
+      },
+      "content_for_header": "{{ content_for_header }}",
+      "content_for_layout": "{% section 'header' %}{% section 'hero' %}{% section 'section-philosophy' %}{% section 'section-technology' %}{% section 'section-scenarios' %}{% section 'section-products' %}{% section 'section-details' %}{% section 'footer' %}"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "general": {
+    "scroll": "Scroll",
+    "explore": "Explore"
+  },
+  "products": {
+    "view_details": "View Details",
+    "inquire": "Inquire Now",
+    "add_to_cart": "Add to Cart",
+    "sold_out": "Sold Out"
+  },
+  "sections": {
+    "hero": {
+      "subtitle": "Premium Compressed Sofas",
+      "title": "ULTI ONE",
+      "tagline": "Pure comfort, inspired by Arctic serenity"
+    },
+    "philosophy": {
+      "label": "Our Philosophy",
+      "heading": "less is more"
+    },
+    "technology": {
+      "label": "The Innovation",
+      "heading": "Compression Tech"
+    },
+    "scenarios": {
+      "label": "Find Your Spot",
+      "heading": "Where It Goes"
+    },
+    "products": {
+      "label": "Shop the Collection",
+      "heading": "Our Sofas"
+    },
+    "details": {
+      "label": "Built to Last",
+      "heading": "Craftsmanship"
+    }
+  },
+  "footer": {
+    "tagline": "Premium compressed sofas with innovative design.",
+    "quick_links": "Quick Links",
+    "contact": "Contact",
+    "rights": "All rights reserved."
+  }
+}

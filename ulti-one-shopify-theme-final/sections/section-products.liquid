@@ -1,0 +1,512 @@
+{{ 'section-products.css' | asset_url | stylesheet_tag }}
+
+<section class="products-section" id="products">
+  <div class="products-container">
+    <!-- Section Header -->
+    <div class="section-header fade-in">
+      <p class="label">{{ section.settings.label | default: 'Shop the Collection' }}</p>
+      <h2>{{ section.settings.heading | default: 'Our Sofas' }}</h2>
+      <div class="divider"></div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="products-tabs fade-in">
+      <button class="products-tab {% if section.settings.default_category == 'armchairs' or section.settings.default_category == blank %}active{% endif %}" onclick="switchCategory('armchairs')">
+        {{ section.settings.tab_armchairs | default: 'Armchairs' }}
+      </button>
+      <button class="products-tab {% if section.settings.default_category == 'sectionals' %}active{% endif %}" onclick="switchCategory('sectionals')">
+        {{ section.settings.tab_sectionals | default: 'Sectionals' }}
+      </button>
+    </div>
+
+    <!-- Products Grid - Dynamic Shopify Products -->
+    <div class="products-grid fade-in" id="products-grid">
+      {%- comment -%} Dynamic products from Shopify collection {%- endcomment -%}
+      {%- assign collection_handle = section.settings.collection | default: 'all' -%}
+      {%- assign products_to_show = section.settings.products_count | default: 6 -%}
+
+      {%- if collections[collection_handle].products.size > 0 -%}
+        {%- for product in collections[collection_handle].products limit: products_to_show -%}
+          {%- comment -%} Determine product category from product type or tag {%- endcomment -%}
+          {%- assign product_category = 'armchairs' -%}
+          {%- if product.type contains 'Sectional' or product.type contains 'Modular' or product.tags contains 'sectionals' -%}
+            {%- assign product_category = 'sectionals' -%}
+          {%- endif -%}
+
+          <div class="product-card" data-category="{{ product_category }}" data-product-id="{{ product.id }}" onclick="openProductModal('{{ product.id }}')">
+            <div class="image-container">
+              {%- if product.featured_image != blank -%}
+                <img
+                  src="{{ product.featured_image | image_url: width: 800 }}"
+                  alt="{{ product.title | escape }}"
+                  loading="lazy"
+                >
+              {%- else -%}
+                <div class="product-placeholder" style="background-color: #E8EEF2;"></div>
+              {%- endif -%}
+
+              <!-- Hover Overlay -->
+              <div class="overlay">
+                <span class="view-details-text">{{ 'products.view_details' | t | default: 'View Details' }}</span>
+              </div>
+
+              <!-- Color Dots from product variants -->
+              <div class="color-dots">
+                {%- for option in product.options_with_values -%}
+                  {%- if option.name == 'Color' or option.name == 'Colour' -%}
+                    {%- for value in option.values -%}
+                      <div class="color-dot" title="{{ value }}" style="background-color: {{ value | downcase | replace: ' ', '-' | replace: '#', '' | prepend: '#' }};"></div>
+                    {%- endfor -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-info">
+              <h3 class="product-name">{{ product.title }}</h3>
+              <p class="product-description">{{ product.description | truncate: 80 }}</p>
+              <p class="product-price">
+                {%- if product.price_varies -%}
+                  From {{ product.price_min | money }}
+                {%- else -%}
+                  {{ product.price | money }}
+                {%- endif -%}
+              </p>
+            </div>
+          </div>
+        {%- endfor -%}
+
+      {%- else -%}
+        {%- comment -%} Fallback: Use manual blocks if no Shopify products {%- endcomment -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'product' -%}
+            <div class="product-card" data-category="{{ block.settings.category }}" {{ block.shopify_attributes }}>
+              <div class="image-container">
+                {%- if block.settings.image != blank -%}
+                  <img
+                    src="{{ block.settings.image | image_url: width: 800 }}"
+                    alt="{{ block.settings.name }}"
+                  >
+                {%- else -%}
+                  <div class="product-placeholder" style="background-color: #E8EEF2;"></div>
+                {%- endif -%}
+
+                <!-- Hover Overlay -->
+                <div class="overlay">
+                  <span class="view-details-text">{{ 'products.view_details' | t | default: 'View Details' }}</span>
+                </div>
+
+                <!-- Color Dots -->
+                <div class="color-dots">
+                  {%- for i in (1..3) -%}
+                    {%- capture color_var -%}color_{{ i }}{%- endcapture -%}
+                    {%- if block.settings[color_var] != blank -%}
+                      <div class="color-dot" style="background-color: {{ block.settings[color_var] }};"></div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              </div>
+
+              <!-- Product Info -->
+              <div class="product-info">
+                <h3 class="product-name">{{ block.settings.name }}</h3>
+                <p class="product-description">{{ block.settings.description }}</p>
+                <p class="product-price">{{ block.settings.price | default: '$469' }}</p>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- else -%}
+          {%- comment -%} Default static products as last fallback {%- endcomment -%}
+          <div class="product-card" data-category="armchairs">
+            <div class="image-container">
+              <div class="product-placeholder" style="background-color: #D8E4EA;"></div>
+              <div class="overlay">
+                <span class="view-details-text">View Details</span>
+              </div>
+              <div class="color-dots">
+                <div class="color-dot" style="background-color: #1a1a1a;"></div>
+                <div class="color-dot" style="background-color: #2c3e50;"></div>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Nova Armchair</h3>
+              <p class="product-description">The perfect reading nook companion.</p>
+              <p class="product-price">$469</p>
+            </div>
+          </div>
+          <div class="product-card" data-category="armchairs">
+            <div class="image-container">
+              <div class="product-placeholder" style="background-color: #C5D5E0;"></div>
+              <div class="overlay">
+                <span class="view-details-text">View Details</span>
+              </div>
+              <div class="color-dots">
+                <div class="color-dot" style="background-color: #3D3D3D;"></div>
+                <div class="color-dot" style="background-color: #2c3e50;"></div>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Luna Lounge Chair</h3>
+              <p class="product-description">Sink into pure bliss with deep-seat comfort.</p>
+              <p class="product-price">$469</p>
+            </div>
+          </div>
+          <div class="product-card" data-category="sectionals" style="display: none;">
+            <div class="image-container">
+              <div class="product-placeholder" style="background-color: #A8C5D9;"></div>
+              <div class="overlay">
+                <span class="view-details-text">View Details</span>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Horizon Sectional</h3>
+              <p class="product-description">Room for the whole family.</p>
+              <p class="product-price">$469</p>
+            </div>
+          </div>
+          <div class="product-card" data-category="sectionals" style="display: none;">
+            <div class="image-container">
+              <div class="product-placeholder" style="background-color: #E8EEF2;"></div>
+              <div class="overlay">
+                <span class="view-details-text">View Details</span>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Aura Modular</h3>
+              <p class="product-description">Build your dream setup.</p>
+              <p class="product-price">$469</p>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<!-- Product Detail Modal -->
+<div id="product-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true">
+  <div class="modal-content" id="modal-content">
+    <button class="modal-close" onclick="closeProductModal()" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <div id="modal-body">
+      <!-- Content injected by JavaScript -->
+    </div>
+  </div>
+</div>
+
+<script>
+  // Shopify Product Data for modal
+  const productsData = {
+    {%- if collections[collection_handle].products.size > 0 -%}
+      {%- for product in collections[collection_handle].products -%}
+        '{{ product.id }}': {
+          title: {{ product.title | json }},
+          price: {{ product.price | json }},
+          compareAtPrice: {{ product.compare_at_price | json }},
+          description: {{ product.description | json }},
+          images: [
+            {%- for image in product.images -%}
+              {{ image.src | json }}{%- unless forloop.last -%},{%- endunless -%}
+            {%- endfor -%}
+          ],
+          variants: [
+            {%- for variant in product.variants -%}
+              {
+                id: {{ variant.id | json }},
+                title: {{ variant.title | json }},
+                price: {{ variant.price | json }},
+                available: {{ variant.available | json }}
+              }{%- unless forloop.last -%},{%- endunless -%}
+            {%- endfor -%}
+          ],
+          options: [
+            {%- for option in product.options_with_values -%}
+              {
+                name: {{ option.name | json }},
+                values: {{ option.values | json }}
+              }{%- unless forloop.last -%},{%- endunless -%}
+            {%- endfor -%}
+          ],
+          url: {{ product.url | json }},
+          type: {{ product.type | json }}
+        }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    {%- endif -%}
+  };
+
+  // Category switching
+  function switchCategory(category) {
+    const tabs = document.querySelectorAll('.products-tab');
+    const cards = document.querySelectorAll('.product-card');
+
+    tabs.forEach((tab, index) => {
+      if ((category === 'armchairs' && index === 0) || (category === 'sectionals' && index === 1)) {
+        tab.classList.add('active');
+      } else {
+        tab.classList.remove('active');
+      }
+    });
+
+    cards.forEach(card => {
+      const cardCategory = card.dataset.category;
+      if (cardCategory === category) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Open product modal
+  function openProductModal(productId) {
+    const modal = document.getElementById('product-modal');
+    const modalBody = document.getElementById('modal-body');
+    const product = productsData[productId];
+
+    if (!product) return;
+
+    const imagesHtml = product.images.map((img, i) =>
+      `<div class="image-thumb ${i === 0 ? 'active' : ''}" onclick="changeMainImage('${img}', this)">
+        <img src="${img}" alt="${product.title}">
+      </div>`
+    ).join('');
+
+    const colorsHtml = product.options.find(opt =>
+      opt.name.toLowerCase() === 'color' || opt.name.toLowerCase() === 'colour'
+    )?.values.map(color =>
+      `<div class="color-dot" style="background-color: ${color.toLowerCase().replace(' ', '-')}" title="${color}" onclick="selectColor(this)"></div>`
+    ).join('') || '';
+
+    modalBody.innerHTML = `
+      <div class="modal-grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+        <div class="modal-image space-y-3">
+          <div class="aspect-[4/5] bg-brand-ice overflow-hidden">
+            <img id="modal-main-image" src="${product.images[0] || ''}" alt="${product.title}" class="w-full h-full object-cover">
+          </div>
+          <div class="flex justify-center gap-2">
+            ${imagesHtml}
+          </div>
+        </div>
+        <div class="modal-info flex flex-col justify-center">
+          <p class="font-mono text-xs text-brand-slate mb-2 uppercase tracking-wider">${product.type || 'Premium Sofa'}</p>
+          <h3 class="font-serif text-2xl md:text-3xl text-brand-midnight mb-2">${product.title}</h3>
+          <div class="w-10 h-px bg-brand-frost mb-4"></div>
+          <p class="font-mono text-2xl text-brand-arctic mb-4">${formatMoney(product.price)}</p>
+          <p class="font-sans text-sm text-brand-slate leading-relaxed mb-6">${product.description || ''}</p>
+
+          ${colorsHtml ? `<div class="flex items-center gap-3 mb-6"><span class="font-sans text-xs text-brand-slate">Color:</span><div class="flex gap-2">${colorsHtml}</div></div>` : ''}
+
+          <div class="grid grid-cols-2 gap-3 mb-6">
+            <div class="border border-brand-glacier p-3">
+              <p class="font-mono text-[10px] text-brand-arctic mb-1">Material</p>
+              <p class="font-sans text-xs text-brand-midnight">Wide-Wale Corduroy</p>
+            </div>
+            <div class="border border-brand-glacier p-3">
+              <p class="font-mono text-[10px] text-brand-arctic mb-1">Fill</p>
+              <p class="font-sans text-xs text-brand-midnight">High-Resilience Foam</p>
+            </div>
+          </div>
+
+          <a href="${product.url}" class="btn-primary text-center">{{ 'products.view_product' | t | default: 'View Full Details' }}</a>
+          <button class="btn-secondary mt-3 w-full" onclick="addToCart('${product.variants[0]?.id}')">{{ 'products.add_to_cart' | t | default: 'Add to Cart' }}</button>
+        </div>
+      </div>
+    `;
+
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+
+  // Close product modal
+  function closeProductModal() {
+    const modal = document.getElementById('product-modal');
+    if (modal) {
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+  }
+
+  // Change main image in modal
+  function changeMainImage(src, thumb) {
+    document.getElementById('modal-main-image').src = src;
+    document.querySelectorAll('.image-thumb').forEach(t => t.classList.remove('active'));
+    thumb.classList.add('active');
+  }
+
+  // Select color
+  function selectColor(el) {
+    document.querySelectorAll('#modal-body .color-dot').forEach(d => d.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // Add to cart
+  function addToCart(variantId) {
+    if (!variantId) return;
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: variantId, quantity: 1 })
+    })
+    .then(response => response.json())
+    .then(() => {
+      // Update cart count
+      fetch('/cart.js')
+        .then(res => res.json())
+        .then(cart => {
+          const cartCount = document.querySelector('.cart-count');
+          if (cartCount) cartCount.textContent = cart.items.length;
+        });
+      // Show notification
+      alert('{{ "products.added_to_cart" | t | default: "Added to cart!" }}');
+    })
+    .catch(error => console.error('Error adding to cart:', error));
+  }
+
+  // Format money
+  function formatMoney(cents) {
+    return '$' + (cents / 100).toFixed(2);
+  }
+
+  // Close modal on click outside
+  document.addEventListener('DOMContentLoaded', function() {
+    const modal = document.getElementById('product-modal');
+    if (modal) {
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeProductModal();
+      });
+    }
+
+    // ESC key to close
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeProductModal();
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Products",
+  "tag": "section",
+  "class": "products-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section Label",
+      "default": "Shop the Collection"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Our Sofas"
+    },
+    {
+      "type": "text",
+      "id": "tab_armchairs",
+      "label": "Armchairs Tab Label",
+      "default": "Armchairs"
+    },
+    {
+      "type": "text",
+      "id": "tab_sectionals",
+      "label": "Sectionals Tab Label",
+      "default": "Sectionals"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Product Collection",
+      "info": "Select which collection to display products from"
+    },
+    {
+      "type": "range",
+      "id": "products_count",
+      "label": "Products to Show",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "select",
+      "id": "default_category",
+      "label": "Default Category",
+      "options": [
+        { "value": "armchairs", "label": "Armchairs" },
+        { "value": "sectionals", "label": "Sectionals" }
+      ],
+      "default": "armchairs"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Manual Product",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Product Name",
+          "default": "Product Name"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "$469"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Product description goes here."
+        },
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Category",
+          "options": [
+            { "value": "armchairs", "label": "Armchairs" },
+            { "value": "sectionals", "label": "Sectionals" }
+          ],
+          "default": "armchairs"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product Image"
+        },
+        {
+          "type": "color",
+          "id": "color_1",
+          "label": "Color 1"
+        },
+        {
+          "type": "color",
+          "id": "color_2",
+          "label": "Color 2"
+        },
+        {
+          "type": "color",
+          "id": "color_3",
+          "label": "Color 3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Products",
+      "blocks": [
+        { "type": "product" }
+      ]
+    }
+  ]
+}
+{% endschema %}

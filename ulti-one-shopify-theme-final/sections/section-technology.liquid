@@ -1,0 +1,115 @@
+{{ 'section-technology.css' | asset_url | stylesheet_tag }}
+
+<section class="tech-section" id="technology">
+  <div class="tech-container">
+    <!-- Section Header -->
+    <div class="tech-header fade-in">
+      <p class="tech-label">{{ section.settings.label | default: 'The Innovation' }}</p>
+      <h2 class="tech-title">{{ section.settings.heading | default: 'Compression Tech' }}</h2>
+    </div>
+
+    <!-- Tech Specs Grid -->
+    <div class="tech-grid fade-in">
+      {% for block in section.blocks %}
+        <div class="tech-card" {{ block.shopify_attributes }}>
+          <p class="tech-card-number">{{ block.settings.number }}</p>
+          <p class="tech-card-value">{{ block.settings.value }}</p>
+          <p class="tech-card-label">{{ block.settings.label }}</p>
+        </div>
+      {% else %}
+        <!-- Default content -->
+        <div class="tech-card">
+          <p class="tech-card-number">01</p>
+          <p class="tech-card-value">90%</p>
+          <p class="tech-card-label">Volume Reduction</p>
+        </div>
+        <div class="tech-card">
+          <p class="tech-card-number">02</p>
+          <p class="tech-card-value">5min</p>
+          <p class="tech-card-label">Setup Time</p>
+        </div>
+        <div class="tech-card">
+          <p class="tech-card-number">03</p>
+          <p class="tech-card-value">20yr</p>
+          <p class="tech-card-label">Warranty</p>
+        </div>
+        <div class="tech-card">
+          <p class="tech-card-number">04</p>
+          <p class="tech-card-value">100%</p>
+          <p class="tech-card-label">Recyclable</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Technology",
+  "tag": "section",
+  "class": "tech-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "The Innovation"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Compression Tech"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Spec",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "01" },
+        { "type": "text", "id": "value", "label": "Value", "default": "90%" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Volume Reduction" }
+      ]
+    },
+    {
+      "type": "spec",
+      "name": "Spec",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "02" },
+        { "type": "text", "id": "value", "label": "Value", "default": "5min" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Setup Time" }
+      ]
+    },
+    {
+      "type": "spec",
+      "name": "Spec",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "03" },
+        { "type": "text", "id": "value", "label": "Value", "default": "20yr" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Warranty" }
+      ]
+    },
+    {
+      "type": "spec",
+      "name": "Spec",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "04" },
+        { "type": "text", "id": "value", "label": "Value", "default": "100%" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Recyclable" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Technology",
+      "blocks": [
+        { "type": "spec" },
+        { "type": "spec" },
+        { "type": "spec" },
+        { "type": "spec" }
+      ]
+    }
+  ]
+}
+{% endschema %}

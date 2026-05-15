@@ -1,0 +1,176 @@
+{{ 'section-scenarios.css' | asset_url | stylesheet_tag }}
+
+<section class="scenarios-section" id="scenarios">
+  <div class="scenarios-container">
+    <!-- Section Header -->
+    <div class="scenarios-header fade-in">
+      <p class="scenarios-label">{{ section.settings.label | default: 'Find Your Spot' }}</p>
+      <h2 class="scenarios-title">{{ section.settings.heading | default: 'Where It Goes' }}</h2>
+      <div class="scenarios-divider"></div>
+    </div>
+
+    <!-- Scenarios Grid -->
+    <div class="scenarios-grid fade-in">
+      {% for block in section.blocks %}
+        <div class="scenario-card" {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+            <img
+              src="{{ block.settings.image | image_url: width: 600 }}"
+              alt="{{ block.settings.title }}"
+            >
+          {% else %}
+            <div class="scenario-placeholder" style="background-color: {{ block.settings.bg_color | default: '#E8EEF2' }}"></div>
+          {% endif %}
+
+          <div class="scenario-overlay">
+            <p class="scenario-number">{{ block.settings.number }}</p>
+            <h3 class="scenario-title">{{ block.settings.title }}</h3>
+            <p class="scenario-description">{{ block.settings.description }}</p>
+            <div class="scenario-explore">
+              <span>{{ 'general.explore' | t | default: 'Explore' }}</span>
+              <svg width="20" height="10" viewBox="0 0 24 12">
+                <path d="M0 6h20M16 2l4 4-4 4" stroke="currentColor" stroke-width="1" fill="none"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <!-- Default scenarios -->
+        <div class="scenario-card">
+          <div class="scenario-placeholder" style="background-color: #C5D5E0"></div>
+          <div class="scenario-overlay">
+            <p class="scenario-number">01</p>
+            <h3 class="scenario-title">Living Room</h3>
+            <p class="scenario-description">The heart of your home deserves comfort that lasts.</p>
+            <div class="scenario-explore">
+              <span>Explore</span>
+              <svg width="20" height="10" viewBox="0 0 24 12">
+                <path d="M0 6h20M16 2l4 4-4 4" stroke="currentColor" stroke-width="1" fill="none"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <div class="scenario-placeholder" style="background-color: #D8E4EA"></div>
+          <div class="scenario-overlay">
+            <p class="scenario-number">02</p>
+            <h3 class="scenario-title">Home Office</h3>
+            <p class="scenario-description">Break the monotone with furniture that inspires.</p>
+            <div class="scenario-explore">
+              <span>Explore</span>
+              <svg width="20" height="10" viewBox="0 0 24 12">
+                <path d="M0 6h20M16 2l4 4-4 4" stroke="currentColor" stroke-width="1" fill="none"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <div class="scenario-placeholder" style="background-color: #B8C5B8"></div>
+          <div class="scenario-overlay">
+            <p class="scenario-number">03</p>
+            <h3 class="scenario-title">Guest Room</h3>
+            <p class="scenario-description">Make every guest feel at home with premium comfort.</p>
+            <div class="scenario-explore">
+              <span>Explore</span>
+              <svg width="20" height="10" viewBox="0 0 24 12">
+                <path d="M0 6h20M16 2l4 4-4 4" stroke="currentColor" stroke-width="1" fill="none"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <div class="scenario-placeholder" style="background-color: #A8C5D9"></div>
+          <div class="scenario-overlay">
+            <p class="scenario-number">04</p>
+            <h3 class="scenario-title">Studio</h3>
+            <p class="scenario-description">Maximize space without compromising on style.</p>
+            <div class="scenario-explore">
+              <span>Explore</span>
+              <svg width="20" height="10" viewBox="0 0 24 12">
+                <path d="M0 6h20M16 2l4 4-4 4" stroke="currentColor" stroke-width="1" fill="none"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Quote -->
+    <div class="scenarios-quote fade-in">
+      <p class="quote-text">"Home is where you can truly relax"</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Scenarios",
+  "tag": "section",
+  "class": "scenarios-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Find Your Spot"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Where It Goes"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "scenario",
+      "name": "Scenario",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "01" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Living Room" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "The heart of your home deserves comfort that lasts." },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#E8EEF2" }
+      ]
+    },
+    {
+      "type": "scenario",
+      "name": "Scenario",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "02" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Home Office" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Break the monotone with furniture that inspires." }
+      ]
+    },
+    {
+      "type": "scenario",
+      "name": "Scenario",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "03" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Guest Room" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Make every guest feel at home with premium comfort." }
+      ]
+    },
+    {
+      "type": "scenario",
+      "name": "Scenario",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "04" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Studio" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Maximize space without compromising on style." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Scenarios",
+      "blocks": [
+        { "type": "scenario" },
+        { "type": "scenario" },
+        { "type": "scenario" },
+        { "type": "scenario" }
+      ]
+    }
+  ]
+}
+{% endschema %}

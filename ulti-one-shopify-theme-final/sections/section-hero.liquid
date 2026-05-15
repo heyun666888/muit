@@ -1,0 +1,194 @@
+{{ 'section-hero.css' | asset_url | stylesheet_tag }}
+
+<section class="hero" id="hero">
+  {%- comment -%} Background - Video or Image {%- endcomment -%}
+  {%- if section.settings.video_url != blank -%}
+    <video
+      class="hero-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      {%- if section.settings.poster_image != blank -%}
+        poster="{{ section.settings.poster_image | image_url: width: 1920 }}"
+      {%- endif -%}
+    >
+      <source src="{{ section.settings.video_url }}" type="video/mp4">
+    </video>
+  {%- elsif section.settings.background_image != blank -%}
+    <img
+      class="hero-video"
+      src="{{ section.settings.background_image | image_url: width: 1920 }}"
+      alt="{{ section.settings.title }}"
+      loading="eager"
+    >
+  {%- else -%}
+    {%- comment -%} Fallback: Gradient aurora background {%- endcomment -%}
+    <div class="hero-default-bg"></div>
+  {%- endif -%}
+
+  {%- comment -%} Dark overlay for text readability {%- endcomment -%}
+  <div class="hero-overlay"></div>
+
+  {%- comment -%} Floating animated particles {%- endcomment -%}
+  <div class="hero-particles">
+    <div class="particle particle-1"></div>
+    <div class="particle particle-2"></div>
+    <div class="particle particle-3"></div>
+    <div class="particle particle-4"></div>
+  </div>
+
+  {%- comment -%} Main content {%- endcomment -%}
+  <div class="hero-content">
+    <div class="hero-text-wrapper">
+      {%- comment -%} Subtitle {%- endcomment -%}
+      {%- if section.settings.subtitle != blank -%}
+        <p class="hero-subtitle hover-glow">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+
+      {%- comment -%} Main Title {%- endcomment -%}
+      <h1 class="hero-title hover-glow">{{ section.settings.title }}</h1>
+
+      {%- comment -%} Tagline {%- endcomment -%}
+      {%- if section.settings.tagline != blank -%}
+        <p class="hero-tagline hover-glow">{{ section.settings.tagline }}</p>
+      {%- endif -%}
+
+      {%- comment -%} CTA Button (optional) {%- endcomment -%}
+      {%- if section.settings.cta_text != blank -%}
+        <a href="{{ section.settings.cta_link | default: '#products' }}" class="hero-cta btn-primary">
+          {{ section.settings.cta_text }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- comment -%} Scroll indicator {%- endcomment -%}
+  <div class="hero-scroll">
+    <span class="scroll-text">{{ section.settings.scroll_text | default: 'Scroll' }}</span>
+    <div class="scroll-line"></div>
+  </div>
+
+  {%- comment -%} Corner decorations {%- endcomment -%}
+  {%- if section.settings.show_corners -%}
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+  {%- endif -%}
+</section>
+
+<style>
+  .hero-text-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-cta {
+    margin-top: 2rem;
+    display: inline-flex;
+    padding: 1rem 2.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background-color: var(--color-arctic);
+    color: var(--color-snow);
+    text-decoration: none;
+    transition: all 0.5s ease;
+  }
+
+  .hero-cta:hover {
+    background-color: var(--color-midnight);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.3);
+  }
+
+  .scroll-text {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "class": "hero-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Main Title",
+      "default": "ULTI ONE"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Premium Compressed Sofas"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Pure comfort, inspired by Arctic serenity"
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "Video URL (mp4)"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_image",
+      "label": "Video Poster Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image (fallback)"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Button Text",
+      "info": "Leave empty to hide the button"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA Button Link"
+    },
+    {
+      "type": "text",
+      "id": "scroll_text",
+      "label": "Scroll Indicator Text",
+      "default": "Scroll"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_corners",
+      "label": "Show Corner Decorations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero",
+      "settings": {
+        "title": "ULTI ONE",
+        "subtitle": "Premium Compressed Sofas",
+        "tagline": "Pure comfort, inspired by Arctic serenity",
+        "scroll_text": "Scroll",
+        "show_corners": true
+      }
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,13 @@
+{% comment %}
+  Template: index
+  Main storefront template
+{% endcomment %}
+
+<div class="page-content">
+  {% section 'hero' %}
+  {% section 'philosophy' %}
+  {% section 'technology' %}
+  {% section 'scenarios' %}
+  {% section 'products' %}
+  {% section 'details' %}
+</div>
